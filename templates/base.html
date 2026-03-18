@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask App</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav style="background-color: #333; padding: 10px;">
+        <a href="/" style="color: white; margin-right: 15px;">Home</a>
+        <a href="/about" style="color: white; margin-right: 15px;">About</a>
+        <a href="{{ url_for('add_feedback') }}" style="color: white;">Add Feedback</a>
+    </nav>
+
+    <!-- Main Content -->
+    <div style="padding: 20px;">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
